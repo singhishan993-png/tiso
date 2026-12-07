@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 14% 3%;
+    --foreground: 39 45% 94%;
+
+    --card: 30 15% 8%;
+    --card-foreground: 39 45% 94%;
+
+    --popover: 30 15% 8%;
+    --popover-foreground: 39 45% 94%;
+
+    --primary: 37 48% 69%;
+    --primary-foreground: 30 14% 4%;
+
+    --secondary: 30 13% 6%;
+    --secondary-foreground: 39 45% 94%;
+
+    --muted: 30 10% 11%;
+    --muted-foreground: 33 9% 64%;
+
+    --accent: 37 26% 14%;
+    --accent-foreground: 39 45% 94%;
+
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 36 13% 15%;
+    --input: 36 13% 15%;
+    --ring: 37 48% 69%;
+
+    --radius: 0.25rem;
+
+    --font-heading: "Playfair Display", ui-serif, Georgia, serif;
+    --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Playfair Display", ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --sidebar-background: 30 14% 4%;
+    --sidebar-foreground: 39 45% 94%;
+    --sidebar-primary: 37 48% 69%;
+    --sidebar-primary-foreground: 30 14% 4%;
+    --sidebar-accent: 30 12% 10%;
+    --sidebar-accent-foreground: 39 45% 94%;
+    --sidebar-border: 36 13% 15%;
+    --sidebar-ring: 37 48% 69%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: #d6b889;
+    color: #090807;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d6b889;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    background-image: linear-gradient(100deg, #f4e6cb 0%, #d6b889 48%, #a8864e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(214, 184, 137, 0.32), transparent);
+  }
+
+  .gold-glow {
+    box-shadow: 0 30px 90px -40px rgba(214, 184, 137, 0.55);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3.5s linear infinite;
+}

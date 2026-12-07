@@ -1,0 +1,96 @@
+{
+  "name": "Enquiry",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "title": "Full Name"
+    },
+    "business_name": {
+      "type": "string",
+      "title": "Business Name"
+    },
+    "email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Phone / WhatsApp"
+    },
+    "website_type": {
+      "type": "string",
+      "title": "Website Type"
+    },
+    "package": {
+      "type": "string",
+      "title": "Preferred Package",
+      "enum": [
+        "Starter",
+        "Growth",
+        "Premium",
+        "Not sure yet"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "purple",
+        "blue"
+      ]
+    },
+    "budget": {
+      "type": "string",
+      "title": "Budget"
+    },
+    "requirements": {
+      "type": "string",
+      "title": "Project Requirements"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "New",
+        "Contacted",
+        "In Progress",
+        "Completed"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "New"
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "phone",
+    "website_type",
+    "requirements"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
